@@ -1,0 +1,16 @@
+/*
+ * luci-app-sfp-info 光模块监控表排版优化
+ *
+ * 11 列传感器指标（温度 / 电压 / 偏置电流 / 收发光功率）采用等宽数字并禁止在单位前折行，
+ * 窄窗口下允许卡片内横向滚动，保证表格清晰易读。
+ */
+
+body[data-page="admin-status-sfp-info"] .cbi-section {
+	overflow-x: auto;
+}
+
+body[data-page="admin-status-sfp-info"] .cbi-section-table .th,
+body[data-page="admin-status-sfp-info"] .cbi-section-table .td {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}

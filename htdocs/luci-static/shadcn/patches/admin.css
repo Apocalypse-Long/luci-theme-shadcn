@@ -1,48 +1,40 @@
 /*
- * 可读性调整（参考 luci-theme-argon 的字号与行高）
+ * 全局可读性与高分屏布局优化
  *
- * shadcn 在 html 上把字号设成 --text-sm（0.875rem → 14px），后代所有 rem
- * 随之以 14px 为基准 —— 正文 --text-sm 实际只有 12.25px，比 argon 的正文
- * （14px）小约 12%；行高也偏紧（约 17.5px，argon 约 20px）。
- *
- * 这里只放大文字（正文回到 14px、行高 1.5），不改 --spacing 等 rem 基准，
- * 避免卡片 / 按钮 / 间距等整套布局被一起放大。
+ * 1. 恢复 16px 根字号基准（使正文 --text-sm = 14px），启用高 DPI 字体平滑；
+ * 2. 大屏/超宽屏采用动态内边距居中列（padding-inline: max(...)），既防止表单无限拉伸，
+ *    又保证标签栏/内联元素严格左对齐、滚动条固定在卡片最右侧边缘；
+ * 3. 侧边栏与表格留白联动 var(--dens-box, 1)，与设置页「页面密度」三档无冲突。
  */
+
 html {
-	font-size: 16px;              /* 基准 16px：后代 --text-sm = 14px（与 argon 一致） */
+	font-size: 16px;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
 }
 
 body {
-	line-height: 1.5;             /* 原 1.43 */
+	line-height: 1.5;
 }
 
-/* 表格行多一点纵向留白，接近 argon 的疏朗感 */
+/* 表格行默认疏朗留白，随密度档位等比缩放 */
 .table td,
 .table .td,
 .table th,
 .table .th {
-	padding-block: calc(var(--spacing) * 3);
+	padding-block: calc(var(--spacing) * 3 * var(--dens-box, 1));
 }
 
-/* ── 高分屏 / 大屏显示优化 (2K / 4K / 超宽屏) ─────────────────────── */
-
-/* 高分屏 (1440px+): 适度放宽侧边栏与表单标签列，避免长菜单和标签折行 */
+/* ── 高分屏 / 大屏显示优化 (1600px+) ─────────────────────────────── */
 @media (min-width: 1600px) {
 	html:not([data-sidebar-collapsed="true"]):not([data-shadcn-nav="topbar"]) #sidebar {
-		width: 248px;
+		width: calc(248px * var(--dens-box, 1));
 	}
 
 	#maincontent {
-		padding: 1.75rem 2.25rem;
-	}
-
-	/* 限制内容区最大宽度并居中，防止超宽屏下表单和卡片无限拉伸 */
-	#maincontent > * {
-		max-width: 1440px;
-		margin-inline: auto;
+		padding-block: 1.75rem;
+		padding-inline: max(2.25rem, calc((100% - 1440px) / 2));
 	}
 
 	.cbi-value > .cbi-value-title {
@@ -50,22 +42,19 @@ body {
 	}
 }
 
-/* 2K / 4K 超大屏 (2200px+): 微调根字号与最大内容宽度，提升高分辨率观感 */
+/* ── 2K / 4K 超大屏微调 (2200px+) ────────────────────────────────── */
 @media (min-width: 2200px) {
 	html {
 		font-size: 17px;
 	}
 
 	#maincontent {
-		padding: 2rem 3rem;
-	}
-
-	#maincontent > * {
-		max-width: 1600px;
+		padding-block: 2rem;
+		padding-inline: max(3rem, calc((100% - 1600px) / 2));
 	}
 }
 
-/* HiDPI / Retina 屏幕字体与图标锐利度优化 */
+/* ── HiDPI / Retina 屏幕图标边缘锐化 ─────────────────────────────── */
 @media (min-resolution: 1.5dppx), (-webkit-min-device-pixel-ratio: 1.5) {
 	.sidebar-logo,
 	.shadcn-icon,

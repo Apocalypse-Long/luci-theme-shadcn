@@ -1,0 +1,115 @@
+/*
+ * 响应式兜底与全局细节对齐
+ *
+ * 1. 页面级禁止横向溢出，主容器不超出视口；
+ * 2. 长串（IPv6、SSID、主机名等）允许在正文与数据单元格内断行，但表头保持正常分词不逐字竖排；
+ * 3. 底部操作栏 split-button 与普通按钮统一高度；
+ * 4. 端口/接口卡片（.ifacebox）内圆角扣除 1px 边框贴合外框。
+ */
+
+/* ── 1. 页面级防溢出 ─────────────────────────────────────────────── */
+html,
+body {
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
+#main-wrapper,
+#maincontent,
+.content-card,
+.cbi-map,
+.cbi-section,
+.cbi-section-node,
+.cbi-value,
+.cbi-value-field,
+.ifacebox,
+.table {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.cbi-value > *,
+.cbi-value-field > *,
+.ifacebox-body > * {
+	min-width: 0;
+}
+
+/* ── 2. 长串断行（排除 .table th / .th，避免多列宽表表头逐字竖排） ── */
+.cbi-value-field,
+.cbi-value-title,
+.cbi-section-descr,
+.table .td,
+.ifacebadge,
+.ifacebadge > span,
+p,
+li,
+code {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.table th,
+.table .th {
+	overflow-wrap: normal;
+	word-break: keep-all;
+}
+
+/* ── 3. 弹窗：窄屏自适应宽度（不触碰 display 以免影响遮罩显隐） ──── */
+@media (max-width: 767px) {
+	#modal_overlay {
+		padding: calc(var(--spacing) * 2);
+	}
+
+	#modal_overlay > .modal {
+		width: auto;
+		max-width: 100%;
+		min-width: 0;
+		margin: 0 auto;
+		box-sizing: border-box;
+	}
+}
+
+/* ── 4. 底部操作栏：所有按钮统一等高 ─────────────────────────────── */
+#maincontent .cbi-page-actions {
+	align-items: stretch;
+}
+
+#maincontent .cbi-page-actions > .cbi-button,
+#maincontent .cbi-page-actions > .btn,
+#maincontent .cbi-page-actions > button,
+#maincontent .cbi-page-actions > div > .cbi-button,
+#maincontent .cbi-page-actions > div > .btn {
+	min-height: calc(var(--spacing) * 9);
+	height: calc(var(--spacing) * 9);
+	box-sizing: border-box;
+	align-items: center;
+}
+
+#maincontent .cbi-page-actions .cbi-button-group,
+#maincontent .cbi-page-actions .btn-group {
+	display: flex;
+	align-items: stretch;
+	height: calc(var(--spacing) * 9);
+}
+
+#maincontent .cbi-page-actions .cbi-button-group > *,
+#maincontent .cbi-page-actions .btn-group > * {
+	height: 100%;
+	box-sizing: border-box;
+}
+
+/* ── 5. 端口 / 接口卡片：标题条圆角与 1px 外框贴合 ───────────────── */
+.ifacebox > .ifacebox-head {
+	border-top-left-radius: calc(var(--radius-lg, 0.5rem) - 1px) !important;
+	border-top-right-radius: calc(var(--radius-lg, 0.5rem) - 1px) !important;
+}
+
+.ifacebox > .ifacebox-body {
+	border-bottom-right-radius: calc(var(--radius-lg, 0.5rem) - 1px) !important;
+	border-bottom-left-radius: calc(var(--radius-lg, 0.5rem) - 1px) !important;
+}
+
+.ifacebox[style*="border: none"] > .ifacebox-head {
+	border-top-left-radius: var(--radius-lg, 0.5rem) !important;
+	border-top-right-radius: var(--radius-lg, 0.5rem) !important;
+}

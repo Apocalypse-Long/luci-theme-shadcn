@@ -1,0 +1,52 @@
+/*
+ * luci-app-nikki (Mihomo) 主题适配补丁
+ *
+ * 1. 顶部状态表（#cbi-nikki-status）中版本号与运行状态使用的是 readonly <input>，
+ *    去除多余输入框底色与外框，使其以干净的数据文本呈现；
+ * 2. 修正深色模式下 #core_status 原生 green/red 对比度过暗的问题；
+ * 3. 状态栏操作按钮保持单行不折行，数字等宽对齐。
+ */
+
+#cbi-nikki-status .td {
+	vertical-align: middle;
+}
+
+#cbi-nikki-status input[readonly],
+#cbi-nikki-status #core_status {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	padding-inline: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
+	width: auto !important;
+	max-width: 14rem;
+	cursor: default;
+	font-variant-numeric: tabular-nums;
+}
+
+#cbi-nikki-status #core_status {
+	font-style: normal !important;
+	font-weight: 600 !important;
+}
+
+#cbi-nikki-status #core_status[style*="green"] {
+	color: #059669 !important;
+}
+
+#cbi-nikki-status #core_status[style*="red"] {
+	color: #dc2626 !important;
+}
+
+html[data-darkmode="true"] #cbi-nikki-status #core_status[style*="green"] {
+	color: #34d399 !important;
+}
+
+html[data-darkmode="true"] #cbi-nikki-status #core_status[style*="red"] {
+	color: #f87171 !important;
+}
+
+#cbi-nikki-status .cbi-button {
+	white-space: nowrap;
+}
